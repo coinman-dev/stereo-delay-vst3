@@ -35,6 +35,11 @@ offsets are non-negative, the reported latency is `0 ms`.
 `Swap Offsets` reverses which channel receives each offset without overwriting the two offset
 parameters. Disabling it immediately restores their original channel assignment.
 
+Parameter values are stored in the DAW project. After the host loads a project or preset, the
+plugin asks the host to refresh the displayed values, so Studio One shows the restored offsets
+instead of `0.0 ms`. `Swap Offsets` and `Bypass` are declared as two-state list parameters; the
+host decides whether to draw them as a switch or a menu.
+
 The plugin intentionally has no custom editor. Studio One displays the controls using its native
 interface. All parameters, including `Bypass`, are exposed to DAW automation. The bypass path
 keeps the current reported latency and crossfades over 5 ms, so toggling it does not change track
@@ -43,10 +48,12 @@ alignment or cause a click.
 ## Build
 
 ```bash
-scripts/build-vst3.sh x86_64-pc-windows-gnu
+scripts/build-vst3.sh x86_64-pc-windows-gnu    # needs mingw-w64
+scripts/build-vst3.sh x86_64-pc-windows-msvc   # from Linux/WSL, needs cargo-xwin
 scripts/build-vst3.sh x86_64-unknown-linux-gnu
 ```
 
+The build uses the patched nih-plug copy in `vendor/nih_plug` (see `vendor/nih_plug/PATCHES.md`).
 The script writes the packages to `plugins/windows` and `plugins/linux`.
 
 ### Clean generated files

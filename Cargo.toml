@@ -1,6 +1,6 @@
 [package]
 name = "stereo-delay"
-version = "1.0.2"
+version = "1.0.3"
 edition = "2024"
 rust-version = "1.85"
 description = "A stereo offset VST3 plugin for Studio One Pro"
@@ -14,6 +14,11 @@ nih_plug = { git = "https://github.com/robbert-vdh/nih-plug.git" }
 
 [workspace]
 members = ["xtask"]
+exclude = ["vendor"]
+
+# Local copy of nih-plug de42101 with host parameter refresh fixes. See vendor/nih_plug/PATCHES.md.
+[patch."https://github.com/robbert-vdh/nih-plug.git"]
+nih_plug = { path = "vendor/nih_plug" }
 
 [profile.release]
 lto = "thin"
